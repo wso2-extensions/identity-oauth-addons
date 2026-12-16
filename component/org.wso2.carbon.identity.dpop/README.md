@@ -5,6 +5,9 @@ continued in the new repository and this repository will no longer be maintained
 
 **You can find the new repository here: [identity-oauth-dpop](https://github.com/wso2-extensions/identity-oauth-dpop)**
 
+**Using WSO2 Identity Server 5.11.0?** Follow this README. It documents the DPoP connector 2.5.x
+(`org.wso2.carbon.identity.dpop`) for IS 5.11.0.
+
 
 <hr style="border: 2px solid yellow;" />
 
@@ -34,7 +37,8 @@ PR : [wso2 /samples-is#302 ](https://github.com/wso2/samples-is/pull/302 )
 ### Deployment Instructions
 
 1. Build the project using mvn clean install.
-2. Add the  org.wso2.carbon.identity.dpop-2.4.3-SNAPSHOT.jar JAR into the <IS_HOME>/repository/components/dropins folder.
+2. Add the `org.wso2.carbon.identity.dpop-<version>.jar` JAR (for example `org.wso2.carbon.identity.dpop-2.5.24.jar`
+   from the Connector Store) into the `<IS_HOME>/repository/components/dropins` folder.
 3. Add the below configuration to deployment.toml file.
 
  ```
@@ -55,8 +59,11 @@ class = "org.wso2.carbon.identity.dpop.validators.DPoPTokenValidator"
 5. Sign in to the Management Console and navigate to
    ```Service Providers -> List -> Edit -> Inbound Authentication Configuration ->OAuth OpenID Connect Configuration -> Edit```
 6. Enable DPoP Based Access token binding type and Validate token bindings.
+   Without Validate token bindings, IS does not check the token binding when the token is used.
 
 ![Screenshot from 2021-10-25 23-08-05](https://user-images.githubusercontent.com/26603378/138743547-c6d71a23-e654-463b-9650-2cebdf37268d.png)
+
+This connector needs no database change.
 
 ### Sample Usage Instructions
 
